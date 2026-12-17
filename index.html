@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Tic-Tac-Toe | You vs. AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game__header">
+      <p class="eyebrow">A little game of strategy</p>
+      <h1>Tic-Tac-Toe</h1>
+      <p class="subtitle">You’re X. The computer is O. Can you outsmart it?</p>
+    </header>
+
+    <section class="game__panel" aria-label="Tic-Tac-Toe game">
+      <div class="game__toolbar">
+        <p id="game-status" class="game__status" aria-live="polite">Your turn — place X.</p>
+        <button id="restart-button" class="restart-button" type="button">New game</button>
+      </div>
+
+      <fieldset class="algorithm-picker">
+        <legend>AI algorithm</legend>
+        <label>
+          <input type="radio" name="algorithm" value="minimax" checked>
+          Minimax
+        </label>
+        <label>
+          <input type="radio" name="algorithm" value="alpha-beta">
+          Alpha-Beta
+        </label>
+      </fieldset>
+
+      <div class="board" role="group" aria-label="Game board">
+        <button class="cell" type="button" data-index="0" aria-label="Row 1, column 1: empty"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Row 1, column 2: empty"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Row 1, column 3: empty"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Row 2, column 1: empty"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Row 2, column 2: empty"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Row 2, column 3: empty"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Row 3, column 1: empty"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Row 3, column 2: empty"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Row 3, column 3: empty"></button>
+      </div>
+
+      <section class="search-stats" aria-label="AI search statistics">
+        <div class="search-stats__current">
+          <p class="search-stats__label">AI positions examined</p>
+          <span id="positions-count" aria-live="polite">—</span>
+        </div>
+
+        <div class="search-comparison">
+          <p class="search-comparison__title">First-move searches</p>
+          <div class="search-comparison__row">
+            <div class="search-comparison__details">
+              <span>Minimax</span>
+              <span id="minimax-count">—</span>
+            </div>
+            <div class="search-comparison__track" aria-hidden="true">
+              <span id="minimax-bar" class="search-comparison__bar search-comparison__bar--minimax"></span>
+            </div>
+          </div>
+          <div class="search-comparison__row">
+            <div class="search-comparison__details">
+              <span>Alpha-Beta</span>
+              <span id="alpha-beta-count">—</span>
+            </div>
+            <div class="search-comparison__track" aria-hidden="true">
+              <span id="alpha-beta-bar" class="search-comparison__bar search-comparison__bar--alpha-beta"></span>
+            </div>
+          </div>
+          <p id="search-savings" class="search-comparison__savings" aria-live="polite">
+            Play with both algorithms to compare searches.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <p class="game__note">Compare Minimax with Alpha-Beta pruning and see how many positions each search examines.</p>
+  </main>
+</body>
+</html>
