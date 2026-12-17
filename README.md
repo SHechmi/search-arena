@@ -1,4 +1,5 @@
 # Tic-Tac-Toe: Minimax vs. Alpha-Beta
+[▶ Play the live demo](https://shechmi.github.io/search-arena/)
 
 A browser-based Tic-Tac-Toe game that lets you compare how many board positions Minimax and Alpha-Beta search examine.
 
